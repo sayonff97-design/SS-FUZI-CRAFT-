@@ -248,7 +248,6 @@ cartPopup.innerHTML = `
         id="customer-address"
         placeholder="Full Delivery Address"
         rows="3"
-        required
       ></textarea>
 
 <button type="button" id="get-current-location">
@@ -410,7 +409,7 @@ document.getElementById("customer-order-form")
     const address = document.getElementById("customer-address").value.trim();
     const pin = document.getElementById("customer-pin").value.trim();
 
-    if (!name || !phone || !address || !pin) {
+    if (!name || !phone || (!address && !customerMapLink) || !pin)
       alert("Please fill in all delivery details.");
       return;
     }
@@ -436,7 +435,7 @@ document.getElementById("customer-order-form")
     message += "CUSTOMER DETAILS\n";
     message += `Name: ${name}\n`;
     message += `Phone: ${phone}\n`;
-    message += `Address: ${address}\n`;
+    message += `Address: ${address || "Google Maps location"}\n`;
     message += `PIN Code: ${pin}\n\n`;
 
 
