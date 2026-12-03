@@ -686,3 +686,49 @@ button {
         max-height: 250px;
     }
 }
+
+/* Customer Order Form */
+
+#customer-order-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+#customer-order-form input,
+#customer-order-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ead3dc;
+  border-radius: 12px;
+  background: #fff;
+  color: #493b40;
+  font: inherit;
+  box-sizing: border-box;
+  outline: none;
+}
+
+#customer-order-form input:focus,
+#customer-order-form textarea:focus {
+  border-color: #d99caf;
+  box-shadow: 0 0 0 3px rgba(217,156,175,0.15);
+}
+
+#customer-order-form textarea {
+  resize: vertical;
+}
+
+#customer-order-form h3 {
+  color: #694b58;
+}
+
+#customer-order-form #whatsapp-order {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 25px;
+  background: #d99caf;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
