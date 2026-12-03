@@ -487,3 +487,58 @@ button {
     font-size: 11px;
   }
 }
+
+/* ✨ Floating Product Animation */
+
+.product-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    animation: softFloat 3.5s ease-in-out infinite;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+/* হালকা ভেসে ওঠা */
+@keyframes softFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Hover করলে সুন্দর Pop-up */
+.product-card:hover {
+    transform: translateY(-12px) scale(1.025);
+    box-shadow: 0 15px 30px rgba(190, 130, 150, 0.20);
+    z-index: 2;
+}
+
+/* ছবির মসৃণ Animation */
+.product-card img {
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.06);
+}
+
+/* প্রতিটি কার্ডের Animation একটু আলাদা সময়ে শুরু হবে */
+.product-card:nth-child(2n) {
+    animation-delay: 0.4s;
+}
+
+.product-card:nth-child(3n) {
+    animation-delay: 0.8s;
+}
+
+/* Motion কম পছন্দ করলে */
+@media (prefers-reduced-motion: reduce) {
+    .product-card,
+    .product-card img {
+        animation: none;
+        transition: none;
+    }
+}
