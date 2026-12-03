@@ -409,10 +409,10 @@ document.getElementById("customer-order-form")
     const address = document.getElementById("customer-address").value.trim();
     const pin = document.getElementById("customer-pin").value.trim();
 
-    if (!name || !phone || (!address && !customerMapLink) || !pin)
-      alert("Please fill in all delivery details.");
-      return;
-    }
+    if (!name || !phone || (!address && !customerMapLink) || !pin) {
+  alert("Please fill in all delivery details.");
+  return;
+}
 
     if (!/^[6-9][0-9]{9}$/.test(phone)) {
       alert("Please enter a valid 10-digit mobile number.");
