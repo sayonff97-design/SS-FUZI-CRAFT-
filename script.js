@@ -215,15 +215,58 @@ updateCartCount();
 const cartPopup = document.createElement("div");
 cartPopup.id = "cart-popup";
 
+
 cartPopup.innerHTML = `
   <div class="cart-box">
     <button class="cart-close" aria-label="Close cart">×</button>
+
     <h2>My Shopping Cart ♡</h2>
+
     <div id="cart-items"></div>
     <div class="cart-total"></div>
-    <button id="whatsapp-order">Order on WhatsApp</button>
+
+    <h3>Delivery Details</h3>
+
+    <form id="customer-order-form">
+      <input
+        type="text"
+        id="customer-name"
+        placeholder="Your Full Name"
+        required
+      >
+
+      <input
+        type="tel"
+        id="customer-phone"
+        placeholder="Mobile Number (10 digits)"
+        pattern="[6-9][0-9]{9}"
+        maxlength="10"
+        required
+      >
+
+      <textarea
+        id="customer-address"
+        placeholder="Full Delivery Address"
+        rows="3"
+        required
+      ></textarea>
+
+      <input
+        type="text"
+        id="customer-pin"
+        placeholder="6-digit PIN Code"
+        pattern="[0-9]{6}"
+        maxlength="6"
+        required
+      >
+
+      <button type="submit" id="whatsapp-order">
+        Confirm Order on WhatsApp ♡
+      </button>
+    </form>
   </div>
 `;
+
 
 document.body.appendChild(cartPopup);
 
@@ -316,31 +359,68 @@ document.getElementById("cart-items").addEventListener("click", event => {
 
 
 // WHATSAPP ORDER
-document.getElementById("whatsapp-order").addEventListener("click", () => {
-  if (cart.length === 0) {
-    alert("Your cart is empty!");
-    return;
-  }
 
-  if (WHATSAPP_NUMBER.includes("X")) {
-    alert("WhatsApp number এখনো সেট করা হয়নি।");
-    return;
-  }
+/* CUSTOMER DETAILS + WHATSAPP ORDER */
 
-  let message = "Hello SS Fuzzy Craft! ♡\nI would like to order:\n\n";
+document.getElementById("customer-order-form")
+  .addEventListener("submit", function(event) {
 
-  cart.forEach(item => {
-    message += `${item.name} × ${item.quantity} = ₹${item.price * item.quantity}\n`;
+    event.preventDefault();
+
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    const name = document.getElementById("customer-name").value.trim();
+    const phone = document.getElementById("customer-phone").value.trim();
+    const address = document.getElementById("customer-address").value.trim();
+    const pin = document.getElementById("customer-pin").value.trim();
+
+    if (!name || !phone || !address || !pin) {
+      alert("Please fill in all delivery details.");
+      return;
+    }
+
+    if (!/^[6-9][0-9]{9}$/.test(phone)) {
+      alert("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    if (!/^[0-9]{6}$/.test(pin)) {
+      alert("Please enter a valid 6-digit PIN code.");
+      return;
+    }
+
+    if (WHATSAPP_NUMBER.includes("X")) {
+      alert("Business WhatsApp number is not set.");
+      return;
+    }
+
+    let message = "Hello SS Fuzzy Craft! ♡\n";
+    message += "I would like to place an order.\n\n";
+
+    message += "CUSTOMER DETAILS\n";
+    message += `Name: ${name}\n`;
+    message += `Phone: ${phone}\n`;
+    message += `Address: ${address}\n`;
+    message += `PIN Code: ${pin}\n\n`;
+
+    message += "ORDER DETAILS\n";
+
+    cart.forEach(item => {
+      message += `${item.name} x ${item.quantity} = ₹${item.price * item.quantity}\n`;
+    });
+
+    const total = cart.reduce((sum, item) => {
+      return sum + item.price * item.quantity;
+    }, 0);
+
+    message += `\nTotal Product Amount: ₹${total}\n`;
+    message += "\nPlease confirm my order and delivery charges.";
+
+    const whatsappURL =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank");
   });
-
-  const total = cart.reduce((sum, item) => {
-    return sum + item.price * item.quantity;
-  }, 0);
-
-  message += `\nTotal: ₹${total}\n\nPlease let me know the next steps to place my order.`;
-
-  const whatsappURL =
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-  window.open(whatsappURL, "_blank");
-});
