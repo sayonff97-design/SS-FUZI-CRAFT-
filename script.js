@@ -438,10 +438,7 @@ document.getElementById("customer-order-form")
     message += `Phone: ${phone}\n`;
     message += `Address: ${address}\n`;
     message += `PIN Code: ${pin}\n\n`;
-<CodeBlock language="javascript" editable>
-if (customerMapLink) {
-  message += `Google Maps Location: $DIL0\n`;
-}
+
 
 if (customerMapLink) {
   message += `Google Maps Location: ${customerMapLink}\n`;
