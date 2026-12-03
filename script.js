@@ -4,7 +4,7 @@
 ===================================== */
 
 // WhatsApp number পরে নিজের নম্বর দিয়ে বদলাবে
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const WHATSAPP_NUMBER = "919239245406";
 
 // All Products
 const products = [
