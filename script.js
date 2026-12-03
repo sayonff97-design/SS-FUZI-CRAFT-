@@ -442,6 +442,11 @@ document.getElementById("customer-order-form")
 if (customerMapLink) {
   message += `Google Maps Location: $DIL0\n`;
 }
+
+if (customerMapLink) {
+  message += `Google Maps Location: ${customerMapLink}\n`;
+}
+
     message += "ORDER DETAILS\n";
 
     cart.forEach(item => {
