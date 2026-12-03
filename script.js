@@ -251,6 +251,11 @@ cartPopup.innerHTML = `
         required
       ></textarea>
 
+<button type="button" id="get-current-location">
+  📍 Use My Current Location
+</button>
+<p id="location-status"></p>
+
       <input
         type="text"
         id="customer-pin"
@@ -362,6 +367,34 @@ document.getElementById("cart-items").addEventListener("click", event => {
 
 /* CUSTOMER DETAILS + WHATSAPP ORDER */
 
+let customerMapLink = "";
+
+document.getElementById("get-current-location")
+.addEventListener("click", function () {
+  const status = document.getElementById("location-status");
+
+  if (!navigator.geolocation) {
+    status.textContent = "Location is not supported.";
+    return;
+  }
+
+  status.textContent = "Getting your location...";
+
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+
+      customerMapLink = `https://www.google.com/maps?q=${lat},${lng}`;
+
+      status.textContent = "Location added successfully!";
+    },
+    function () {
+      status.textContent = "Could not get location. Please enter address manually.";
+    }
+  );
+});
+
 document.getElementById("customer-order-form")
   .addEventListener("submit", function(event) {
 
@@ -405,7 +438,10 @@ document.getElementById("customer-order-form")
     message += `Phone: ${phone}\n`;
     message += `Address: ${address}\n`;
     message += `PIN Code: ${pin}\n\n`;
-
+<CodeBlock language="javascript" editable>
+if (customerMapLink) {
+  message += `Google Maps Location: $DIL0\n`;
+}
     message += "ORDER DETAILS\n";
 
     cart.forEach(item => {
